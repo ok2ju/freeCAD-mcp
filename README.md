@@ -1,4 +1,4 @@
-# freecad-mcp
+# freeCAD-mcp
 
 Lets Claude Code inspect, edit, screenshot and export the model open in FreeCAD 26.3 (macOS) through six MCP tools.
 
@@ -24,23 +24,23 @@ Install has three parts: (1) put the add-on into FreeCAD, (2) register the MCP s
 The Addon Manager installs from a git URL, so the repo must be on a git host first (for example GitHub). It can be private only if your git on this Mac can clone it without a password prompt.
 
 1. In FreeCAD, open the preferences (**FreeCAD → Settings…** or **Preferences…** in the macOS menu bar) and select **Addon Manager**.
-2. Under **Custom repositories**, click the add button below the table. In the **Custom Repository** dialog, enter the **Repository URL**, for example `https://github.com/<you>/freecad-mcp`, and the **Branch** `main`. Click **OK**, then **OK** again to close the settings.
-3. Open **Tools → Addon Manager**. Find `freecad-mcp` in the list. Use the search box if the list is long.
+2. Under **Custom repositories**, click the add button below the table. In the **Custom Repository** dialog, enter the **Repository URL**, for example `https://github.com/ok2ju/freeCAD-mcp`, and the **Branch** `main`. Click **OK**, then **OK** again to close the settings.
+3. Open **Tools → Addon Manager**. Find `freeCAD-mcp` in the list. Use the search box if the list is long.
 4. Click **Install**. The Addon Manager clones the whole repo to:
 
    ```
-   ~/Library/Application Support/FreeCAD/v26-3/Mod/freecad-mcp
+   ~/Library/Application Support/FreeCAD/v26-3/Mod/freeCAD-mcp
    ```
 
    The folder name is the last part of the URL. FreeCAD reads `package.xml` in that folder and runs `addon/FreecadMCP/InitGui.py` from it.
 5. Restart FreeCAD.
 
-To update, open **Tools → Addon Manager**. When a new commit is on `main`, it marks `freecad-mcp` as "Update available". Select it, click **Update**, and restart FreeCAD. To uninstall, select `freecad-mcp` there and click **Uninstall**.
+To update, open **Tools → Addon Manager**. When a new commit is on `main`, it marks `freeCAD-mcp` as "Update available". Select it, click **Update**, and restart FreeCAD. To uninstall, select `freeCAD-mcp` there and click **Uninstall**.
 
 In parts 2 and 3, the server folder is the Addon Manager clone:
 
 ```sh
-SERVER_DIR="$HOME/Library/Application Support/FreeCAD/v26-3/Mod/freecad-mcp"
+SERVER_DIR="$HOME/Library/Application Support/FreeCAD/v26-3/Mod/freeCAD-mcp"
 ```
 
 That way the add-on and `server.py` always come from the same version.
@@ -97,7 +97,7 @@ If the file already exists, merge the rule into it. Keep your other keys. If `pe
 
 ### Uninstall
 
-1. Remove the add-on: Addon Manager → `freecad-mcp` → **Uninstall** (1A), or delete `Mod/FreecadMCP` (1B).
+1. Remove the add-on: Addon Manager → `freeCAD-mcp` → **Uninstall** (1A), or delete `Mod/FreecadMCP` (1B).
 2. Run `claude mcp remove --scope user freecad`.
 3. Remove `mcp__freecad__run_python` from `~/.claude/settings.json`.
 4. Optionally, delete `~/.freecad-mcp` (connection file and exports).
@@ -112,7 +112,7 @@ Check the install:
 
 Troubleshooting:
 
-- `FreeCAD bridge is not running`: FreeCAD is closed, or the add-on did not load. Check that `Mod/freecad-mcp/package.xml` (1A) or `Mod/FreecadMCP/InitGui.py` (1B) exists. Look in the Report view for `FreecadMCP bridge failed to start`.
+- `FreeCAD bridge is not running`: FreeCAD is closed, or the add-on did not load. Check that `Mod/freeCAD-mcp/package.xml` (1A) or `Mod/FreecadMCP/InitGui.py` (1B) exists. Look in the Report view for `FreecadMCP bridge failed to start`.
 - `/mcp` shows `freecad` failed: run `uv run --directory "$SERVER_DIR" server.py` in a terminal. It must start and wait without errors. Press Ctrl-C to stop it.
 - Claude Code reports a timeout while the FreeCAD confirm dialog is open: the dialog waits up to 300 s. Raise Claude Code's MCP tool timeout, for example `MCP_TOOL_TIMEOUT=320000 claude` (milliseconds).
 
