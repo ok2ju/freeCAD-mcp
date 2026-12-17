@@ -1,13 +1,7 @@
 # FreecadMCP: start the MCP bridge when the FreeCAD GUI opens.
-# FreeCAD runs this file with exec(), so __file__ is not set. Build the folder path from the user Mod dir.
-import os
-import sys
-
+# FreeCAD puts this folder on sys.path before it runs this file, both for a plain
+# Mod/FreecadMCP copy and for an Addon Manager clone (package.xml <subdirectory>).
 import FreeCAD
-
-_mod_dir = os.path.join(FreeCAD.getUserAppDataDir(), "Mod", "FreecadMCP")
-if _mod_dir not in sys.path:
-    sys.path.insert(0, _mod_dir)
 
 try:
     from PySide import QtCore

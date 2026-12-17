@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>FreecadMCP</name>
+  <description>Bridge that lets Claude Code inspect, edit, screenshot and export the open FreeCAD model through MCP.</description>
+  <version>0.1.0</version>
+  <date>2026-12-17</date>
+  <maintainer email="">ok2ju</maintainer>
+  <license>UNLICENSED</license>
+  <freecadmin>26.3</freecadmin>
+  <content>
+    <!-- Not a real workbench: FreeCAD runs InitGui.py only for workbench entries. -->
+    <workbench>
+      <name>FreecadMCP</name>
+      <subdirectory>addon/FreecadMCP</subdirectory>
+    </workbench>
+  </content>
+</package>
