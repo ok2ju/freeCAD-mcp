@@ -1,0 +1,9 @@
+[project]
+name = "freecad-mcp"
+version = "0.1.0"
+description = "MCP server that drives the open FreeCAD 26.3 model through a local bridge add-on"
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.3,<3"]
+
+[tool.uv]
+package = false
